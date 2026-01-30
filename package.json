@@ -1,0 +1,57 @@
+{
+  "name": "omni-storefront",
+  "version": "0.1.0",
+  "description": "A customizable, WhatsApp-first storefront component for React.",
+  "author": "Srinivas",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "whatsapp",
+    "storefront",
+    "ecommerce",
+    "menu",
+    "cart"
+  ],
+  "homepage": "https://github.com/yourusername/omni-storefront#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/omni-storefront.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/omni-storefront/issues"
+  },
+  "type": "module",
+  "main": "./dist/omni-storefront.umd.js",
+  "module": "./dist/omni-storefront.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/omni-storefront.js",
+      "require": "./dist/omni-storefront.umd.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {
+    "lucide-react": "^0.263.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.1.0",
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "@vitejs/plugin-react": "^4.0.3",
+    "typescript": "^5.0.2",
+    "vite": "^6.2.0"
+  }
+}
