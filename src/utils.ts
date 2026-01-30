@@ -5,8 +5,9 @@
  * @returns The full WhatsApp URL
  */
 export const formatWhatsAppUrl = (phoneNumber: string, message: string): string => {
+    const cleanPhone = phoneNumber.replace(/\D/g, '');
     const encodedMessage = encodeURIComponent(message);
-    return `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+    return `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodedMessage}`;
 };
 
 /**

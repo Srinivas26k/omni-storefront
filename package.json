@@ -1,6 +1,6 @@
 {
   "name": "omni-storefront",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A customizable, WhatsApp-first storefront component for React.",
   "author": "Srinivas",
   "license": "MIT",
@@ -12,13 +12,13 @@
     "menu",
     "cart"
   ],
-  "homepage": "https://github.com/yourusername/omni-storefront#readme",
+  "homepage": "https://github.com/Srinivas26k/omni-storefront/blob/main/README.md",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yourusername/omni-storefront.git"
+    "url": "git+https://github.com/Srinivas26k/omni-storefront.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/omni-storefront/issues"
+    "url": "https://github.com/Srinivas26k/omni-storefront/issues"
   },
   "type": "module",
   "main": "./dist/omni-storefront.umd.js",
@@ -37,7 +37,8 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build"
+    "build": "tsc && vite build",
+    "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

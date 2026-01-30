@@ -1,24 +1,26 @@
 # Omni Storefront
 
-A lightweight, customizable, and "WhatsApp-first" storefront component for React. Perfect for small businesses, restaurants, gyms, or any service that wants to capture orders/leads and redirect them to WhatsApp.
-
-![Version](https://img.shields.io/npm/v/omni-storefront)
-![License](https://img.shields.io/npm/l/omni-storefront)
+A lightweight, customizable, and WhatsApp-first storefront component for React. Designed for businesses to capture orders and leads, redirecting them directly to WhatsApp for fulfillment.
 
 ## Features
 
-- 📱 **WhatsApp Integration**: Seamlessly redirects orders/inquiries to WhatsApp.
-- 🛒 **Built-in Cart**: Full shopping cart logic (add, remove, update quantities).
-- 🎨 **Fully Customizable**: Use simplified "receipt" mode or provide your own message formatter.
-- 🧩 **Modular**: Includes a standalone `WhatsAppWrapper` for simple buttons.
-- ⚡ **Lightweight**: Built with modern React and Tailwind CSS.
-- 🔒 **Type-Safe**: Full TypeScript support.
+- **WhatsApp Integration**: Redirects orders and inquiries to WhatsApp using the official API format.
+- **Built-in Cart**: Includes complete shopping cart logic (add, remove, update quantities).
+- **Fully Customizable**: Supports custom message formatting and UI styling.
+- **Modular**: Components can be used independently, such as the `WhatsAppWrapper`.
+- **Type-Safe**: Built with TypeScript for reliable integration.
 
 ## Installation
 
+To install the package, run the following command:
+
 ```bash
 npm install omni-storefront
-# or
+```
+
+Or using Yarn:
+
+```bash
 yarn add omni-storefront
 ```
 
@@ -26,16 +28,16 @@ yarn add omni-storefront
 
 ### 1. The Full Storefront
 
-The `OmniStorefront` component renders a complete catalog and handling cart logic.
+The `OmniStorefront` component renders a complete catalog with cart functionality.
 
 ```tsx
 import OmniStorefront, { StoreConfig, CartItem } from 'omni-storefront';
 
 const MY_STORE_CONFIG: StoreConfig = {
-  name: "My Awesome Store",
-  whatsappNumber: "1234567890", // No '+' symbol
+  name: "My Business Name",
+  whatsappNumber: "1234567890", // Phone number without symbols
   currency: "$",
-  heroImage: "https://example.com/hero.jpg",
+  heroImage: "https://example.com/image.jpg",
   themeColor: "#2563EB",
   categories: ["Products", "Services"],
   menu: [
@@ -45,7 +47,7 @@ const MY_STORE_CONFIG: StoreConfig = {
       price: 100, 
       category: "Products", 
       image: "...",
-      description: "Great product."
+      description: "Product description."
     }
   ]
 };
@@ -54,44 +56,42 @@ function App() {
   return (
     <OmniStorefront 
       config={MY_STORE_CONFIG} 
-      // Optional: Customize the WhatsApp message
       messageFormatter={(cart, total, currency) => {
-        return `Hi! getting ${cart.length} items. Total: ${currency}${total}`;
+        return `New Order: ${cart.length} items. Total: ${currency}${total}`;
       }}
     />
   );
 }
 ```
 
-### 2. The Simple Wrapper
+### 2. The Wrapper Component
 
-If you just need a button that opens WhatsApp with a pre-filled message:
+Use `WhatsAppWrapper` to add WhatsApp redirection to any element.
 
 ```tsx
 import { WhatsAppWrapper } from 'omni-storefront';
 
-// Default style button
+// Default button style
 <WhatsAppWrapper 
   phoneNumber="1234567890" 
   message="I'm interested!" 
   defaultStyle 
 />
 
-// Wrap your own custom button/component
+// Custom child component
 <WhatsAppWrapper phoneNumber="1234567890" message="I'm interested!">
-  <button className="my-btn">Contact Us</button>
+  <button className="my-custom-button">Contact Us</button>
 </WhatsAppWrapper>
 ```
 
 ## Utilities
 
-We also export helpful utilities:
+The package exports utility functions for formatting URLs manually.
 
 ```tsx
 import { formatWhatsAppUrl } from 'omni-storefront';
 
 const url = formatWhatsAppUrl("1234567890", "Hello there!");
-// Returns: https://wa.me/1234567890?text=Hello%20there!
 ```
 
 ## License
